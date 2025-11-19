@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Usuarios{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Gestión de Usuarios</h2>
+    <a href="{{ url_for('usuario.create') }}" class="btn btn-primary">Nuevo Usuario</a>
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Usuario</th>
+            <th>Rol</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for usuario in usuarios %}
+        <tr>
+            <td>{{ usuario.id }}</td>
+            <td>{{ usuario.username }}</td>
+            <td>{{ usuario.rol }}</td>
+            <td>
+                <a href="{{ url_for('usuario.edit', id=usuario.id) }}" class="btn btn-sm btn-warning">Editar</a>
+                <a href="{{ url_for('usuario.delete', id=usuario.id) }}" 
+                   class="btn btn-sm btn-danger" 
+                   onclick="return confirm('¿Está seguro de eliminar este usuario?')">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

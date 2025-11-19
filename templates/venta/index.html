@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Ventas{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Registro de Ventas</h2>
+    <a href="{{ url_for('venta.create') }}" class="btn btn-primary">Nueva Venta</a>
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Fecha</th>
+            <th>Cliente</th>
+            <th>Producto</th>
+            <th>Cantidad</th>
+            <th>Total</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for venta in ventas %}
+        <tr>
+            <td>{{ venta.id }}</td>
+            <td>{{ venta.fecha.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td>{{ venta.cliente.nombre }}</td>
+            <td>{{ venta.producto.descripcion }}</td>
+            <td>{{ venta.cantidad }}</td>
+            <td>${{ "%.2f"|format(venta.calcular_total()) }}</td>
+            <td>
+                <a href="{{ url_for('venta.delete', id=venta.id) }}" 
+                   class="btn btn-sm btn-danger" 
+                   onclick="return confirm('¿Está seguro de eliminar esta venta?')">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Productos{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Gestión de Productos</h2>
+    <a href="{{ url_for('producto.form') }}" class="btn btn-primary">Nuevo Producto</a>
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Descripción</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for producto in productos %}
+        <tr>
+            <td>{{ producto.id }}</td>
+            <td>{{ producto.descripcion }}</td>
+            <td>${{ "%.2f"|format(producto.precio) }}</td>
+            <td>{{ producto.stock }}</td>
+            <td>
+                <a href="{{ url_for('producto.edit', id=producto.id) }}" class="btn btn-sm btn-warning">Editar</a>
+                <a href="{{ url_for('producto.delete', id=producto.id) }}" 
+                   class="btn btn-sm btn-danger" 
+                   onclick="return confirm('¿Está seguro de eliminar este producto?')">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

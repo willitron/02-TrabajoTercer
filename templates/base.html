@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Sistema de Ventas{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1>Sistema de Ventas</h1>
+            <ul class="nav-menu">
+                <li><a href="{{ url_for('usuario.index') }}">Usuarios</a></li>
+                <li><a href="{{ url_for('cliente.index') }}">Clientes</a></li>
+                <li><a href="{{ url_for('producto.index') }}">Productos</a></li>
+                <li><a href="{{ url_for('venta.index') }}">Ventas</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}
+        <div class="welcome">
+            <h2>Bienvenido al Sistema de Ventas</h2>
+            <p>Selecciona una opción del menú para comenzar.</p>
+        </div>
+        {% endblock %}
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
